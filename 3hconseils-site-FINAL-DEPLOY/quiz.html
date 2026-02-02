@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz d’orientation | 3H Conseils</title>
+  <meta name="description" content="Quiz d’orientation (1 minute) pour trouver la solution la plus pertinente&nbsp;: formation, coaching, préparation mentale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+<div class="navlinks">
+        <a href="formations.html">Formations</a>
+        <a href="coaching.html">Coaching</a>
+        <a href="preparation-mentale.html">Préparation mentale</a>
+        <a href="contact.html" class="btn btn-primary">Diagnostic 20 min</a>
+      </div>
+    </nav>
+  </header>
+
+<div class="site-brand">
+  <a href="index.html" aria-label="Retour à l’accueil">
+    <img src="assets/img/logo-3hconseils.png" alt="3H Conseils">
+  </a>
+</div>
+
+
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">Quiz d’orientation (1 minute)</span>
+      <h1>Trouver la page la plus utile</h1>
+      <p class="lead">Répondez simplement. À la fin, nous vous orientons vers la meilleure entrée.</p>
+    </section>
+
+    <section class="card">
+      <form id="quizForm">
+        <h3>1) Votre besoin principal concerne plutôt…</h3>
+        <label><input type="radio" name="need" value="formation" required> Le développement des compétences d’une équipe</label><br>
+        <label><input type="radio" name="need" value="coaching"> Un accompagnement individuel (coaching)</label><br>
+        <label><input type="radio" name="need" value="sport"> La performance mentale en contexte sportif</label><br>
+        <label><input type="radio" name="need" value="clarif"> Je cherche encore à clarifier mon besoin</label><br><br>
+
+        <h3>2) Thématique prioritaire</h3>
+        <select name="theme" required>
+          <option value="communication">Communication / relations</option>
+          <option value="organisation">Organisation / priorisation</option>
+          <option value="management">Management / posture</option>
+          <option value="emotions">Stress / émotions / confiance</option>
+          <option value="ecrits">Écrits professionnels</option>
+        </select><br><br>
+
+        <h3>3) Format envisagé</h3>
+        <select name="format" required>
+          <option value="intra">Formation collective en entreprise</option>
+          <option value="indiv">Accompagnement individuel</option>
+          <option value="distanciel">Distanciel</option>
+          <option value="presentiel">Présentiel</option>
+          <option value="nspp">Je ne sais pas encore</option>
+        </select><br><br>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Voir ma recommandation</button>
+          <a class="btn btn-ghost" href="index.html">Retour</a>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="footgrid">
+        <div>
+          <strong>3H Conseils</strong><br>
+          L’Étrat (42) · Auvergne-Rhône-Alpes · France entière
+        </div>
+        <div>
+          <strong>Contact</strong><br>
+          <a href="contact.html">Diagnostic gratuit 20 min</a>
+        </div>
+        <div>
+          <strong>Navigation</strong><br>
+          <a href="formations.html">Formations</a><br>
+          <a href="coaching.html">Coaching</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/quiz.js"></script>
+  <script>
+    document.getElementById("quizForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const need = data.get("need");
+
+      // Marquer quiz fait pour ne plus l'afficher automatiquement
+      ThreeHQuiz.setDoneQuiz();
+
+      // Redirections simples
+      let target = "methodes.html";
+      if(need === "formation") target = "formations.html";
+      if(need === "coaching") target = "coaching.html";
+      if(need === "sport") target = "preparation-mentale.html";
+      if(need === "clarif") target = "methodes.html";
+
+      window.location.href = target;
+    });
+  </script>
+</body>
+</html>
